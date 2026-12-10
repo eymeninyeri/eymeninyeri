@@ -189,3 +189,17 @@ h1{font-size:clamp(2.7rem,5.7vw,4.8rem);line-height:1.03;letter-spacing:-.045em;
 .diary-entry .text-btn{justify-self:end}
 .footer-links{margin-top:12px;font-size:.78rem}
 .footer-links a{color:#5d6b8c}
+
+/* ---------- v15: dedektif dosyası ---------- */
+.case-story{color:var(--text);line-height:1.7;font-size:1rem;background:#0d152b;border:1px solid #34415e;border-radius:14px;padding:16px;margin:0 0 6px}
+.clue-list{margin:0;padding:0 0 0 22px;display:grid;gap:10px}
+.clue-list li{color:var(--text);line-height:1.6;background:#101a32;border:1px solid #34415e;border-radius:12px;padding:12px 14px;list-style:none;position:relative}
+.clue-list li::before{content:"🔍";position:absolute;left:-30px;top:12px}
+.clue-list li.clue-empty{color:var(--muted);font-style:italic;border-style:dashed}
+.clue-list li.clue-empty::before{content:""}
+.row-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.answer-form{display:grid;gap:12px}
+.answer-form input{font:inherit;font-weight:700;color:var(--text);background:#0b142b;border:1px solid #39496b;border-radius:11px;padding:11px 13px;width:100%;box-sizing:border-box;max-width:420px}
+.answer-form input:focus{border-color:var(--purple);outline:none}
+.answer-form .oneri-field{display:grid;gap:8px;font-weight:800;font-size:.9rem;color:#dfe6ff}
+#answerFeedback{font-weight:800}

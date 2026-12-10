@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1f">
+  <meta name="description" content="Eymen'in Yeri Dedektif Dosyası: ipuçlarını topla, şüphelileri karşılaştır ve gizemleri çöz.">
+  <title>Dedektif Dosyası | Eymen'in Yeri</title>
+  <link rel="canonical" href="https://www.eymeninyeri.com/dedektif.html">
+  <meta property="og:title" content="Dedektif Dosyası | Eymen'in Yeri">
+  <meta property="og:url" content="https://www.eymeninyeri.com/dedektif.html">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕵️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Eymen'in Yeri ana sayfa">
+      <span class="brand-mark" aria-hidden="true">🚀</span><span>EYMEN'İN <b>YERİ</b><small> EĞLEN • ÖĞREN • KEŞFET</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html#oyunlar">Oyunlar</a><a href="ogreniyorum.html">Öğreniyorum</a><a href="kitaplar.html">Kitaplar</a><a href="dedektif.html" aria-current="page">Dedektif</a>
+    </nav>
+  </header>
+
+  <main id="icerik" class="learn shell" tabindex="-1">
+    <section class="learn-hero">
+      <p class="eyebrow">🕵️ GİZEM ZAMANI</p>
+      <h1>Dedektif <span>dosyası</span></h1>
+      <p class="hero-text">Her vakada ipuçları sırayla açılır. Önce ipuçlarını dikkatle oku, sonra cevabını yaz. Acele etme, dedektifler sabırlıdır.</p>
+      <p class="book-count" id="solvedCount"></p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Vakalar">
+      <button class="tab" role="tab" data-case="0" aria-selected="true">📁 Vaka 1</button>
+      <button class="tab" role="tab" data-case="1" aria-selected="false" tabindex="-1">📁 Vaka 2</button>
+      <button class="tab" role="tab" data-case="2" aria-selected="false" tabindex="-1">📁 Vaka 3</button>
+    </div>
+
+    <section class="panel" id="casePanel" aria-live="polite">
+      <h2 class="learn-h2" id="caseTitle"></h2>
+      <p class="case-story" id="caseStory"></p>
+      <h3 class="learn-h3">İpuçları</h3>
+      <ol class="clue-list" id="clueList"></ol>
+      <div class="row-actions">
+        <button class="small-btn" id="revealBtn" type="button">İpucu aç 🔍</button>
+        <span class="book-count" id="clueCount"></span>
+      </div>
+
+      <h3 class="learn-h3">Cevabın</h3>
+      <form id="answerForm" class="answer-form" novalidate>
+        <label class="oneri-field">
+          <span id="questionText"></span>
+          <input type="text" id="answerInput" autocomplete="off" maxlength="40" placeholder="Cevabını yaz">
+        </label>
+        <div class="row-actions">
+          <button class="small-btn" type="submit" id="answerBtn">Cevapla</button>
+        </div>
+        <p class="game-feedback" id="answerFeedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="cta-row"><a class="btn btn-ghost" href="index.html">← Ana sayfaya dön</a></div>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="index.html">🚀 EYMEN'İN YERİ</a><p>Eğlen • Öğren • Keşfet</p><small>Merak etmek güzeldir. Yeni şeyler öğrenmeye devam!</small><small class="privacy-note">Bu site çerez kullanmaz. Rozet ve puanlar yalnızca kendi tarayıcında saklanır.</small><div class="footer-line">© <span id="year"></span> Eymen'in Yeri</div></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const PROGRESS_KEY = "eymeninYeriProgress_v1";
+    const SOLVED_KEY = "eymenDetective_v1";
+
+    const cases = [
+      {
+        title: "Vaka 1: Kayıp Robot",
+        story: "Okulun robot kulübündeki Pili adlı robot dün öğleden sonra ortadan kayboldu. Robotun son kez saat 15:00'te şarj istasyonunda görüldüğü biliniyor. Şüpheliler arasında Kaan, Elif ve Mert var.",
+        clues: [
+          "Şarj istasyonunun yanında kırmızı bir tükenmez kalem bulundu.",
+          "Sınıfta kırmızı tükenmez kalem kullanan tek kişi Kaan'dı.",
+          "Kaan, saat 15:00'te kantinde olduğunu söylüyor. Ama kantin görevlisi onu o saatte kantinde görmediğini söylüyor."
+        ],
+        question: "Robotu kim almış olabilir?",
+        answers: ["kaan"],
+        explanation: "Kırmızı kalem Kaan'a aitti ve Kaan'ın kantinde olduğu iddiası doğrulanmadı. Bu da onun şarj istasyonunda olabileceğini gösteriyor."
+      },
+      {
+        title: "Vaka 2: Kapı Kodu",
+        story: "Robot kulübünün kapısı üç basamaklı bir kodla açılıyor. Kod unutulmuş, ama kulüp başkanı her basamağın bir ipucuyla gizlendiğini söylüyor.",
+        clues: [
+          "Bir haftada kaç gün vardır? Bu, kodun ilk basamağı.",
+          "Bir byte kaç bit'ten oluşur? Bu, kodun ikinci basamağı.",
+          "Dünya'nın kaç doğal uydusu vardır? Bu, kodun üçüncü basamağı."
+        ],
+        question: "Kapı kodu nedir?",
+        answers: ["781"],
+        explanation: "İlk basamak 7 (haftanın günü), ikinci basamak 8 (bir byte sekiz bit), üçüncü basamak 1 (Ay). Kod 781."
+      },
+      {
+        title: "Vaka 3: Ters Mesaj",
+        story: "Kulübün eski defterinde bir not bulundu. Yazı ters yazılmış ve sadece tek bir gizli kelime içeriyor. Bu kelime kulübün en çok sevilen konusunu anlatıyor olabilir.",
+        clues: [
+          "Mesajdaki harfler, sondan başa doğru yazılmış.",
+          "Mesajdaki ilk harf M, son harf G.",
+          "Kelime 5 harften oluşuyor ve kulübün sevdiği bir gizem işini anlatıyor."
+        ],
+        question: "Gizli kelime nedir?",
+        answers: ["gizem"],
+        explanation: "MEZIG kelimesi ters yazılmıştır. Sondan başa okunduğunda GİZEM çıkar."
+      }
+    ];
+    // Vaka 3 için kullanılan MEZIG, ekranda gösterilen şifreli metindir. Aşağıdaki açıklama ipuçlarıyla birlikte verilir.
+    cases[2].story += " Not şu şekilde yazılmış: MEZIG";
+
+    let current = 0;
+    const revealed = [0, 0, 0];
+
+    function loadSolved() {
+      try { return JSON.parse(localStorage.getItem(SOLVED_KEY) || "[]"); } catch (_) { return []; }
+    }
+    function saveSolved(list) {
+      try { localStorage.setItem(SOLVED_KEY, JSON.stringify(list)); } catch (_) {}
+    }
+    function awardDetective() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null") || { xp: 0, badges: [] };
+        if (!Array.isArray(p.badges)) p.badges = [];
+        if (!p.badges.includes("detective")) { p.badges.push("detective"); p.xp = (p.xp || 0) + 20; }
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+      } catch (_) {}
+    }
+    function updateSolvedCount() {
+      const solved = loadSolved();
+      document.getElementById("solvedCount").textContent = "Çözülen vaka: " + solved.length + " / " + cases.length;
+    }
+    function normalize(s) {
+      return s.trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR");
+    }
+
+    function showCase(i) {
+      current = i;
+      document.querySelectorAll(".tab").forEach(t => {
+        const on = Number(t.dataset.case) === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      const c = cases[i];
+      document.getElementById("caseTitle").textContent = c.title;
+      document.getElementById("caseStory").textContent = c.story;
+      document.getElementById("questionText").textContent = c.question;
+      document.getElementById("answerInput").value = "";
+      const solvedNow = loadSolved().includes(i);
+      document.getElementById("answerFeedback").textContent = solvedNow ? "✅ Bu vakayı zaten çözdün. " + c.explanation : "";
+      renderClues();
+    }
+
+    function renderClues() {
+      const c = cases[current];
+      const list = document.getElementById("clueList");
+      list.innerHTML = "";
+      for (let k = 0; k < revealed[current]; k++) {
+        const li = document.createElement("li");
+        li.textContent = c.clues[k];
+        list.appendChild(li);
+      }
+      if (!revealed[current]) {
+        const li = document.createElement("li");
+        li.className = "clue-empty";
+        li.textContent = "Henüz ipucu açılmadı.";
+        list.appendChild(li);
+      }
+      const btn = document.getElementById("revealBtn");
+      const left = c.clues.length - revealed[current];
+      btn.disabled = left <= 0;
+      document.getElementById("clueCount").textContent = "Açılan ipucu: " + revealed[current] + " / " + c.clues.length;
+    }
+
+    document.querySelectorAll(".tab").forEach(t => {
+      t.addEventListener("click", () => showCase(Number(t.dataset.case)));
+      t.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next = (current + (e.key === "ArrowRight" ? 1 : -1) + cases.length) % cases.length;
+          showCase(next);
+          document.querySelector('.tab[data-case="' + next + '"]').focus();
+        }
+      });
+    });
+
+    document.getElementById("revealBtn").addEventListener("click", () => {
+      if (revealed[current] < cases[current].clues.length) {
+        revealed[current]++;
+        renderClues();
+      }
+    });
+
+    document.getElementById("answerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("answerInput");
+      const feedback = document.getElementById("answerFeedback");
+      const value = normalize(input.value);
+      if (!value) { feedback.textContent = "Lütfen bir cevap yaz."; return; }
+      const c = cases[current];
+      if (c.answers.map(normalize).includes(value)) {
+        const solved = loadSolved();
+        if (!solved.includes(current)) {
+          solved.push(current);
+          saveSolved(solved);
+          awardDetective();
+        }
+        feedback.textContent = "🎉 Doğru! " + c.explanation;
+        updateSolvedCount();
+      } else {
+        feedback.textContent = "Olmadı, ipuçlarını bir daha oku.";
+      }
+    });
+
+    updateSolvedCount();
+    showCase(0);
+  </script>
+</body>
+</html>

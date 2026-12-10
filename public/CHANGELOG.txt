@@ -5,6 +5,20 @@ Her sürümde bu dosyanın en üstüne yeni bir bölüm eklenir.
 Format: Sürüm, tarih, eklenenler, düzeltmeler, yükleme notu.
 
 
+SÜRÜM 15 - 2026-12-10
+---------------------
+Eklenenler:
+- Dedektif Dosyası sayfası (dedektif.html). Üç vaka: Kayıp Robot, Kapı Kodu, Ters Mesaj.
+  İpuçları sırayla açılır, cevap yazılır, doğru cevapta açıklama gösterilir.
+- Çözülen vakalar tarayıcıda saklanır, sayfada "Çözülen vaka: x / 3" yazar.
+- İlk çözülen vakada "Dedektif" rozeti (20 XP) kazanılır. Rozet, Rozetler bölümünde de görünür.
+- Ana sayfaya Dedektif tanıtım kartı ve menüye "Dedektif" bağlantısı eklendi.
+- Sitemap'e dedektif.html eklendi.
+
+Yükleme notu:
+- GitHub üzerinden otomatik yayınlanır: public klasörüne dedektif.html, index.html, script.js, sitemap.xml ve CHANGELOG.txt kopyalanır, commit ve push yapılır.
+
+
 SÜRÜM 14 - 2026-12-01
 ---------------------
 Eklenenler:

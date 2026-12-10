@@ -65,7 +65,8 @@ const BADGES = [
   { key: "math",   icon: "⚡", name: "Hız Şampiyonu",    desc: "Hızlı matematikte 8 veya daha fazla doğru yap", xp: 25 },
   { key: "cipher", icon: "🔐", name: "Şifre Çözücü",     desc: "Gizli mesajı çöz",                             xp: 25 },
   { key: "ulke",   icon: "🧭", name: "Ülke Kaşifi",      desc: "Ülkemizi Tanıyalım turunda 4 veya 5 doğru yap", xp: 25 },
-  { key: "challenge", icon: "🗓️", name: "Haftanın Şampiyonu", desc: "Haftalık meydan okumayı çöz", xp: 15 }
+  { key: "challenge", icon: "🗓️", name: "Haftanın Şampiyonu", desc: "Haftalık meydan okumayı çöz", xp: 15 },
+  { key: "detective", icon: "🕵️", name: "Dedektif", desc: "Bir dedektif vakasını çöz", xp: 20 }
 ];
 const defaultProgress = { xp: 0, badges: [] };
 let progress = { ...defaultProgress };
