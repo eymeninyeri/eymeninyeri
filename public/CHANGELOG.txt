@@ -1,3 +1,15 @@
+SÜRÜM 16 - 2026-12-10
+---------------------
+Düzeltmeler:
+- Üst menü sığmadığı için bozulmuştu. Ana menüde 4 bağlantı kaldı (Keşfet, Oyunlar, Öğreniyorum, Dedektif).
+  Diğer bağlantılar "Daha fazla ▾" açılır menüsünde: Ülkemiz, Bilgi Yarışması, Kitaplar, Rozetler, Linkler, Öneri Kutusu.
+- Menü tüm sayfalarda aynı yapıda.
+
+Yükleme notu:
+- public klasöründeki 7 dosya güncellenir: index.html, ogreniyorum.html, kitaplar.html, dedektif.html,
+  banaozel.html, style.css, CHANGELOG.txt.
+
+
 EYMEN'İN YERİ - DEĞİŞİKLİK NOTLARI
 ==================================
 
